@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#003087">
+<title>RST — Rate Book</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23003087'/><text y='68' x='50' font-size='42' font-weight='700' fill='%23fff' text-anchor='middle' font-family='sans-serif'>RST</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--navy:#003087;--navy-d:#001f57;--orange:#FF6B00;
+--ink:#12161f;--mute:#5f6b7f;--line:#dfe4ec;
+--bg:#f2f4f8;--card:#ffffff;--warn:#8a1c1c;--warnbg:#fdeeee;
+}
+body{
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+background:var(--bg);color:var(--ink);padding-bottom:88px;
+-webkit-font-smoothing:antialiased;
+}
+
+/* ---------- header ---------- */
+header{
+background:linear-gradient(155deg,var(--navy) 0%,var(--navy-d) 100%);
+color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:60;
+box-shadow:0 2px 14px rgba(0,0,0,.18);
+}
+.hrow{display:flex;align-items:center;gap:12px}
+.logo{
+width:46px;height:46px;border-radius:11px;background:var(--orange);
+display:grid;place-items:center;font-weight:800;font-size:14px;
+letter-spacing:.5px;flex-shrink:0;
+}
+.htitle{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.hsub{font-size:11.5px;opacity:.72;margin-top:2px;letter-spacing:.3px}
+
+.banner{
+background:var(--warnbg);color:var(--warn);font-size:11.5px;font-weight:700;
+text-align:center;padding:8px 12px;letter-spacing:.6px;
+border-bottom:1px solid #f2d4d4;
+}
+
+/* ---------- quote CTA ---------- */
+.quotebar{padding:14px 14px 4px}
+.quotebtn{
+display:flex;align-items:center;gap:13px;width:100%;
+background:var(--orange);color:#fff;border:none;border-radius:14px;
+padding:15px 17px;font-size:16px;font-weight:700;font-family:inherit;
+box-shadow:0 4px 14px rgba(255,107,0,.32);cursor:pointer;
+text-decoration:none;
+}
+.quotebtn:active{transform:scale(.985)}
+.qicon{font-size:22px}
+.qsub{font-size:11.5px;font-weight:500;opacity:.9;margin-top:2px}
+
+/* ---------- search ---------- */
+.searchwrap{padding:12px 14px 4px}
+#search{
+width:100%;padding:13px 15px;border:1.5px solid var(--line);
+border-radius:12px;font-size:15px;font-family:inherit;background:#fff;
+}
+#search:focus{outline:none;border-color:var(--navy)}
+
+/* ---------- tabs ---------- */
+.tabs{
+display:flex;gap:7px;overflow-x:auto;padding:12px 14px;
+scrollbar-width:none;position:sticky;top:82px;background:var(--bg);z-index:50;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+flex-shrink:0;padding:9px 15px;border-radius:20px;background:#fff;
+border:1.5px solid var(--line);font-size:13px;font-weight:600;
+color:var(--mute);cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ---------- sections ---------- */
+main{padding:0 14px}
+.sec{margin-bottom:22px;scroll-margin-top:150px}
+.sectitle{
+font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+color:var(--navy);padding:6px 2px 10px;display:flex;align-items:center;gap:8px;
+}
+.sectitle::after{content:'';flex:1;height:1.5px;background:var(--line)}
+
+.card{
+background:var(--card);border-radius:14px;overflow:hidden;
+box-shadow:0 1px 3px rgba(16,24,40,.07);border:1px solid var(--line);
+}
+.row{
+display:flex;justify-content:space-between;align-items:center;gap:12px;
+padding:13px 15px;border-bottom:1px solid #eef1f6;
+}
+.row:last-child{border-bottom:none}
+.nm{font-size:14.5px;font-weight:600;line-height:1.35}
+.meta{font-size:11.5px;color:var(--mute);margin-top:3px}
+.prices{text-align:right;flex-shrink:0}
+.pv{font-size:16px;font-weight:800;color:var(--navy);white-space:nowrap}
+.pq{font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.tag{
+display:inline-block;background:#eef2fb;color:var(--navy);font-size:10px;
+font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.5px;
+margin-left:6px;vertical-align:middle;
+}
+.note{
+font-size:11.5px;color:var(--mute);padding:10px 15px;background:#fafbfd;
+border-top:1px solid #eef1f6;line-height:1.5;
+}
+.hide{display:none}
+.empty{text-align:center;padding:40px 20px;color:var(--mute);font-size:14px}
+
+/* ---------- footer ---------- */
+footer{
+text-align:center;padding:26px 20px 10px;color:var(--mute);font-size:11.5px;
+line-height:1.7;
+}
+.callbar{
+position:fixed;bottom:0;left:0;right:0;background:#fff;
+border-top:1px solid var(--line);padding:10px 14px;
+padding-bottom:calc(10px + env(safe-area-inset-bottom));
+display:flex;gap:9px;z-index:70;box-shadow:0 -2px 12px rgba(0,0,0,.06);
+}
+.cbtn{
+flex:1;padding:12px;border-radius:11px;font-size:14px;font-weight:700;
+text-align:center;text-decoration:none;font-family:inherit;border:none;cursor:pointer;
+}
+.cbtn.p{background:var(--navy);color:#fff}
+.cbtn.s{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div class="logo">RST</div>
+    <div>
+      <div class="htitle">Rain Seal Rate Book</div>
+      <div class="hsub">Effective 01 July 2026 · Authorised SRF DURATENS Distributor</div>
+    </div>
+  </div>
+</header>
+
+<div class="banner">⚠ INTERNAL USE ONLY — DO NOT PRINT RATES ON CUSTOMER QUOTATIONS</div>
+
+<div class="quotebar">
+  <a class="quotebtn" href="https://jayavelb2012-dotcom.github.io/rainseal-quote" target="_blank" rel="noopener">
+    <span class="qicon">📄</span>
+    <span>
+      Open Quotation System
+      <div class="qsub">Create a customer quote · RST/26-27/NNN/Bjv/NNN</div>
+    </span>
+  </a>
+</div>
+
+<div class="searchwrap">
+  <input type="search" id="search" placeholder="Search product, GSM or size…" autocomplete="off">
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<main id="main"></main>
+
+<footer>
+  Rain Seal Tarpaulin Mfg Co · Chennai 600 079<br>
+  GSTIN 33AADPD7041H1Z7 · All prices subject to GST · Subject to change without notice
+</footer>
+
+<div class="callbar">
+  <a class="cbtn p" href="tel:+918870876319">📞 Call Office</a>
+  <a class="cbtn s" href="https://wa.me/918870876319" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+const DATA = [
+{
+  id:'tarp', tab:'Tarpaulin',
+  title:'SRF Tarpaulin',
+  note:'Rates in Rs. per sq.ft. Quote rate is the opening rate; Final rate is the floor — do not go below.',
+  cols:true,
+  items:[
+    {n:'300 GSM', q:'16.00', f:'15.00'},
+    {n:'400 GSM', q:'21.00', f:'20.00'},
+    {n:'550 GSM', q:'24.50', f:'24.00'},
+    {n:'630 GSM', q:'27.50', f:'27.00'},
+    {n:'760 GSM', q:'29.50', f:'29.00'}
+  ]
+},
+{
+  id:'rolls', tab:'PVC Rolls',
+  title:'SRF PVC Coated Fabrics — Rolls',
+  note:'Rates in Rs. per running metre. Width 3.00 m unless stated. Roll rates on case-to-case basis.',
+  items:[
+    {n:'750 GSM', m:'3.00 m', p:'1,200'},
+    {n:'760 GSM', m:'3.25 m', p:'1,350'},
+    {n:'720 FR', m:'1.37 m', p:'700'},
+    {n:'720 FR', m:'3.25 m', p:'1,700'},
+    {n:'750 PVDF', m:'3.00 m', p:'1,800'},
+    {n:'900 PVDF', m:'3.00 m', p:'2,000'},
+    {n:'900 White', m:'3.00 m', p:'1,650'},
+    {n:'800 GSM Blackout OSL', m:'2.50 m', p:'1,400'},
+    {n:'800 GSM Blackout DSL', m:'2.50 m', p:'1,650'},
+    {n:'885 GSM Blackout', m:'2.50 m', p:'1,800'},
+    {n:'DURATENS FR 750', m:'3.00 m · Type I · 10-yr', p:'3,000', hl:1},
+    {n:'DURATENS FR 900', m:'3.00 m · Type II · 15-yr', p:'3,450', hl:1},
+    {n:'DURATENS FR 1100', m:'3.00 m · Type III · 15-yr', p:'4,250', hl:1}
+  ]
+},
+{
+  id:'awning', tab:'Awning',
+  title:'SRF Fabawn Awning Fabrics',
+  note:'Rates in Rs. per running metre. Subject to GST.',
+  items:[
+    {n:'580 GSM DSC Stripes', m:'1.55 m', p:'600'},
+    {n:'500 GSM OSC Stripes', m:'1.55 m', p:'420'},
+    {n:'580 GSM DSC-OSS', m:'1.55 m', p:'450'},
+    {n:'580 GSM DSC Plain', m:'1.55 m', p:'450'},
+    {n:'400 GSM DSC', m:'3.20 m', p:'735'},
+    {n:'500 GSM OSC', m:'1.37 m', p:'300'},
+    {n:'560 GSM OSC', m:'1.37 m', p:'375'},
+    {n:'550 GSM White DSC', m:'1.55 m', p:'450'},
+    {n:'550 GSM White DSC', m:'3.20 m', p:'950'}
+  ]
+},
+{
+  id:'tents', tab:'Tents',
+  title:'Arabian & Pyramid Tents',
+  note:'Prices include GST 18%. Spec: 2×2 square CR pipe 16G, 2″ round CR pipe 16G, PU coated, SRF 580 GSM fabric.',
+  cols2:true,
+  items:[
+    {n:'10 × 10', a:'24,500', b:'23,000'},
+    {n:'15 × 10', a:'33,500', b:'32,500'},
+    {n:'15 × 15', a:'37,000', b:'36,000'},
+    {n:'20 × 10', a:'39,500', b:'38,500'},
+    {n:'20 × 15', a:'41,500', b:'40,500'},
+    {n:'20 × 20', a:'43,000', b:'42,000'}
+  ]
+},
+{
+  id:'canopy', tab:'Canopy',
+  title:'Canopy',
+  note:'Price per piece, inclusive of GST 18%.',
+  items:[
+    {n:'10 × 10', p:'14,000'},
+    {n:'15 × 10', p:'19,000'},
+    {n:'15 × 15', p:'22,000'},
+    {n:'20 × 10', p:'20,000'},
+    {n:'20 × 15', p:'21,000'},
+    {n:'20 × 20', p:'25,000'}
+  ]
+},
+{
+  id:'hdpe', tab:'HDPE',
+  title:'HDPE Tarpaulin — Virgin',
+  note:'Rates in Rs. per sq.ft. Nett rates as marked.',
+  cols:true,
+  items:[
+    {n:'RAJ Light', q:'—', f:'2.40 Nett'},
+    {n:'RAJ Medium', q:'4.20', f:'3.60 Nett'},
+    {n:'RAJ Heavy', m:'Diamond Brand', q:'5.10', f:'4.80'},
+    {n:'RAJ Super Heavy', q:'7.50', f:'6.75 Nett'},
+    {n:'GRILL Silver / White 170 GSM', q:'—', f:'5.25'},
+    {n:'GRILL Sumo White 230 GSM', q:'—', f:'7.50'}
+  ]
+},
+{
+  id:'hdpe2', tab:'HDPE',
+  title:'HDPE Tarpaulin — Non-Virgin',
+  items:[
+    {n:'Ordinary Heavy 180 GSM', m:'per sq.ft', p:'3.60'},
+    {n:'Ordinary 250 GSM', m:'per sq.ft', p:'4.50'}
+  ]
+},
+{
+  id:'rope', tab:'Rope',
+  title:'Rope',
+  note:'Plus GST.',
+  items:[
+    {n:'Power Brown', p:'180'},
+    {n:'Local', p:'105'}
+  ]
+}
+];
+
+const main = document.getElementById('main');
+const tabsEl = document.getElementById('tabs');
+
+// build sections
+DATA.forEach(sec=>{
+  const s = document.createElement('section');
+  s.className='sec'; s.id=sec.id; s.dataset.tab=sec.tab;
+  let rows='';
+  sec.items.forEach(it=>{
+    let right='';
+    if(sec.cols){
+      right = `<div class="pv">₹ ${it.f}</div><div class="pq">quote ₹ ${it.q}</div>`;
+    } else if(sec.cols2){
+      right = `<div class="pv">₹ ${it.a}</div><div class="pq">pyramid ₹ ${it.b}</div>`;
+    } else {
+      right = `<div class="pv">₹ ${it.p}</div>`;
+    }
+    rows += `<div class="row" data-s="${(it.n+' '+(it.m||'')).toLowerCase()}">
+      <div><div class="nm">${it.n}${it.hl?'<span class="tag">DURATENS</span>':''}</div>
+      ${it.m?`<div class="meta">${it.m}</div>`:''}</div>
+      <div class="prices">${right}</div></div>`;
+  });
+  s.innerHTML = `<div class="sectitle">${sec.title}</div>
+    <div class="card">${rows}${sec.note?`<div class="note">${sec.note}</div>`:''}</div>`;
+  main.appendChild(s);
+});
+
+// build tabs
+const tabNames = ['All', ...new Set(DATA.map(d=>d.tab))];
+tabNames.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' on':''); b.textContent=t;
+  b.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('search').value='';
+    document.querySelectorAll('.row').forEach(r=>r.classList.remove('hide'));
+    document.querySelectorAll('.sec').forEach(s=>{
+      s.classList.toggle('hide', t!=='All' && s.dataset.tab!==t);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  tabsEl.appendChild(b);
+});
+
+// search
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim();
+  if(!q){
+    document.querySelectorAll('.row').forEach(r=>r.classList.remove('hide'));
+    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('hide'));
+    document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('on',i===0));
+    return;
+  }
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(sec=>{
+    let any=false;
+    sec.querySelectorAll('.row').forEach(r=>{
+      const hit = r.dataset.s.includes(q) || sec.querySelector('.sectitle').textContent.toLowerCase().includes(q);
+      r.classList.toggle('hide',!hit); if(hit) any=true;
+    });
+    sec.classList.toggle('hide',!any);
+  });
+});
+</script>
+</body>
+</html>
